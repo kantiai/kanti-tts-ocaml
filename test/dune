@@ -1,0 +1,5 @@
+(test
+ (name test_kanti)
+ (libraries kanti_tts)
+ (deps sentences.txt expected.txt)
+ (action (run %{test} sentences.txt expected.txt)))

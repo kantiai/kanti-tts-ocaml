@@ -1,0 +1,18 @@
+name: Test
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  opam:
+    strategy: {fail-fast: false, matrix: {ocaml: ['4.14', '5'], os: [ubuntu-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with: {ocaml-compiler: '${{ matrix.ocaml }}', dune-cache: false}
+      - run: opam install . --with-test -y
+      - run: git diff --exit-code kanti_tts.opam
+      - run: opam lint kanti_tts.opam
+      - run: opam exec -- dune exec example/say.exe -- "Your coffee is ready." kanti.wav && ls -l kanti.wav
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'opam-${{ matrix.ocaml }}', path: kanti_tts.opam}

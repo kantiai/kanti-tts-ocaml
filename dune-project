@@ -1,0 +1,16 @@
+(lang dune 3.0)
+(name kanti_tts)
+(version 1.0.1)
+(generate_opam_files true)
+(license "Apache-2.0")
+(authors "Kanti AI")
+(maintainers "Kanti AI <desk@kantiai.com>")
+(source (github kantiai/kanti-tts-ocaml))
+(homepage "https://github.com/kantiai/kanti-tts-ocaml")
+(package
+ (name kanti_tts)
+ (synopsis "A small English voice that speaks offline: text to speech in 254 KB")
+ (description "Offline English text to speech (TTS) for OCaml, with the engine and the voice compiled in. It makes 24 kHz mono 16-bit sound or a WAV file, needs no network and no model download, and releases the runtime lock while it speaks.")
+ (tags ("text-to-speech" "tts" "speech" "voice" "audio" "offline" "accessibility"))
+ (depends
+  (ocaml (>= 4.14))))

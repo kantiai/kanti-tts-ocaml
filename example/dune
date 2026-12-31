@@ -1,0 +1,3 @@
+(executable
+ (name say)
+ (libraries kanti_tts))

@@ -1,0 +1,12 @@
+(library
+ (name kanti)
+ (public_name kanti_tts)
+ (synopsis "Offline English text to speech")
+ (libraries threads.posix)
+ (foreign_stubs
+  (language c)
+  (extra_deps kt_math.inc)
+  (names kanti_stubs kanti_lib kt g2p)
+  (flags
+   (:standard -O3 -std=gnu99 -ffp-contract=off -w "-DKT_WEIGHTS=\"kt_weights.h\"")))
+ (c_library_flags (-lm -lpthread)))
